@@ -8,7 +8,7 @@
 
 [![Live Demo](https://img.shields.io/badge/demo-live-brightgreen?style=for-the-badge)](https://khamoshiyan.vercel.app)
 [![License](https://img.shields.io/badge/license-MIT-blue?style=for-the-badge)](LICENSE)
-[![Made with Love](https://img.shields.io/badge/made%20with-♡-red?style=for-the-badge)](https://github.com/yourusername/khamoshiyan)
+[![Made with Love](https://img.shields.io/badge/made%20with-♡-red?style=for-the-badge)](https://github.com/AbhishekGiri04/khamoshiyan)
 
 </div>
 
@@ -17,11 +17,9 @@
 ## ✨ Features
 
 🌟 **Interactive Book Reader** — Beautiful love story with page-turning animations  
-📝 **Personal Diary** — Write, save & search your memories  
 🎨 **Dual Themes** — Light (vintage paper) & Dark (leather-bound)  
 ✦ **Particle Effects** — Floating symbols & ambient animations  
 ⌨️ **Keyboard Navigation** — Arrow keys to turn pages  
-💾 **Local Storage** — No backend, all data saved locally  
 
 ---
 
@@ -30,7 +28,6 @@
 ```
 khamoshiyan/
 ├── 📄 index.html       # Love story book reader
-├── 📓 diary.html       # Personal diary app
 ├── 📋 README.md        # Documentation
 ├── 📜 LICENSE          # MIT License
 ├── 🚫 .gitignore       # Git ignore rules
@@ -43,12 +40,11 @@ khamoshiyan/
 
 ```bash
 # Clone repository
-git clone https://github.com/yourusername/khamoshiyan.git
+git clone https://github.com/AbhishekGiri04/khamoshiyan.git
 cd khamoshiyan
 
 # Open in browser
-open index.html    # Book reader
-open diary.html    # Diary app
+open index.html
 ```
 
 **Or use local server:**
@@ -73,7 +69,6 @@ python -m http.server 8000
 - **HTML5** — Semantic markup
 - **CSS3** — Animations, gradients, glassmorphism
 - **Vanilla JS** — No frameworks
-- **LocalStorage** — Data persistence
 - **Google Fonts** — Playfair Display, Cormorant Garamond, Dancing Script
 
 ---
@@ -90,17 +85,10 @@ python -m http.server 8000
 
 ## 🎯 Usage
 
-### Book Reader
 - Click **"Open Book ✦"** to start
 - Use **← →** arrows or click navigation buttons
 - Toggle **◐** for light/dark mode
 - Toggle **♪** for background music
-
-### Diary
-- Click **"+ Memory"** to write
-- **Search** to find entries
-- **Edit/Delete** to manage
-- **Ctrl/Cmd + Enter** to save quickly
 
 ---
 
@@ -122,6 +110,6 @@ MIT License — see [LICENSE](LICENSE) file
 
 *"Some stories don't have happy endings. Some stories just have endings. And that's okay too."*
 
-**[⭐ Star this repo](https://github.com/yourusername/khamoshiyan)** • **[🌐 Live Demo](https://khamoshiyan.vercel.app)**
+**[⭐ Star this repo](https://github.com/AbhishekGiri04/khamoshiyan)** • **[🌐 Live Demo](https://khamoshiyan.vercel.app)**
 
 </div>
