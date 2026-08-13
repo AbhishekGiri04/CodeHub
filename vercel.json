@@ -1,7 +1,7 @@
 {
   "version": 2,
   "routes": [
-    { "src": "/", "dest": "/diary.html" },
+    { "src": "/", "dest": "/letter.html" },
     { "src": "/(.*)", "dest": "/$1" }
   ]
 }
