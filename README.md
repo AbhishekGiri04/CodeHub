@@ -1,5 +1,7 @@
 <div align="center">
 
+![That Letter](docs/ThatLetter.png)
+
 # 💌 That Letter
 
 *A letter she'll always keep.*
@@ -14,6 +16,17 @@
 A single-page interactive love letter — tap the envelope to open it, discover hidden memories in the stars, and watch the heart come alive.
 
 **Built with** HTML · CSS · Vanilla JS · Canvas · Google Fonts
+
+```
+Letter/
+├── docs/
+│   └── ThatLetter.png
+├── letter.html
+├── vercel.json
+├── .gitignore
+├── LICENSE
+└── README.md
+```
 
 ---
 
