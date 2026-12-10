@@ -122,7 +122,6 @@ CodeHub/
 
 | Domain | Repository | Description |
 |:------:|:-----------|:------------|
-| AI/CV | [LaneSight](https://github.com/AbhishekGiri04/LaneSight) | React + FastAPI lane detection · RANSAC fitting · departure warnings |
 | Web | [StackFlow](https://github.com/AbhishekGiri04/StackFlow) | 29 hands-on HTML, CSS & JS labs |
 | DSA | [Algorithmics-Foundations](https://github.com/AbhishekGiri04/Algorithmics-Foundations) | Structured DSA & interview prep |
 | DSA | [DSAPathway](https://github.com/AbhishekGiri04/DSAPathway) | C++ DSA roadmap to interview readiness |
