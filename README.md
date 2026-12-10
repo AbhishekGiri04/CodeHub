@@ -5,12 +5,12 @@
 <h1 align="center">&lt;CodeHub/&gt; — One Hub. All the Knowledge.</h1>
 
 <p align="center">
-  🚀 A production-ready developer portfolio hub linking all structured learning repositories — from systems programming to AI, competitive coding to web development — with a modern dark UI, animated hero, and live dev card.
+  A production-ready developer portfolio hub linking all structured learning repositories — from systems programming to AI, competitive coding to web development — with a modern dark UI, animated hero, and live dev card.
 </p>
 
 <p align="center">
   <img src="https://img.shields.io/badge/Live-CodeHub-4f8ef7?style=for-the-badge&logo=vercel&logoColor=white"/>
-  <img src="https://img.shields.io/badge/Repositories-11+-34d399?style=for-the-badge&logo=github&logoColor=white"/>
+  <img src="https://img.shields.io/badge/Repositories-10+-34d399?style=for-the-badge&logo=github&logoColor=white"/>
   <img src="https://img.shields.io/badge/LeetCode-650%2B%20Solved-ffa116?style=for-the-badge&logo=leetcode&logoColor=white"/>
   <img src="https://img.shields.io/badge/Hackathons-6%C3%97%20Finalist-8b5cf6?style=for-the-badge&logo=devpost&logoColor=white"/>
   <img src="https://img.shields.io/badge/License-MIT-fb923c?style=for-the-badge"/>
@@ -122,17 +122,17 @@ CodeHub/
 
 | Domain | Repository | Description |
 |:------:|:-----------|:------------|
-| 🚗 AI/CV | [LaneSight](https://github.com/AbhishekGiri04/LaneSight) | React + FastAPI lane detection · RANSAC fitting · departure warnings |
-| 🌍 Web | [StackFlow](https://github.com/AbhishekGiri04/StackFlow) | 29 hands-on HTML, CSS & JS labs |
-| 🧩 DSA | [Algorithmics-Foundations](https://github.com/AbhishekGiri04/Algorithmics-Foundations) | Structured DSA & interview prep |
-| 🧩 DSA | [DSAPathway](https://github.com/AbhishekGiri04/DSAPathway) | C++ DSA roadmap to interview readiness |
-| 🏆 DSA | [CODEFORCES](https://github.com/AbhishekGiri04/CODEFORCES) | Codeforces — Newbie → Pupil journey |
-| 🤖 AI/ML | [NeuroStack](https://github.com/AbhishekGiri04/NeuroStack) | AI · ML · Deep Learning · NLP · CV · Transformers |
-| 🔩 Systems | [buildInC](https://github.com/AbhishekGiri04/buildInC) | C from scratch — pointers, memory, DSA |
-| 💻 Systems | [CppPathway](https://github.com/AbhishekGiri04/CppPathway) | C++17 — OOP, STL, templates, competitive |
-| 🐍 Systems | [PythonPathway](https://github.com/AbhishekGiri04/PythonPathway) | Python basics to advanced — interview focused |
-| 🛠️ Systems | [Compiler-Construction](https://github.com/AbhishekGiri04/Compiler-Construction) | 20 Lex/Flex & Yacc compiler design labs |
-| 🔧 Tools | [gitforge](https://github.com/AbhishekGiri04/gitforge) | Git & GitHub — industry workflows & best practices |
+| AI/CV | [LaneSight](https://github.com/AbhishekGiri04/LaneSight) | React + FastAPI lane detection · RANSAC fitting · departure warnings |
+| Web | [StackFlow](https://github.com/AbhishekGiri04/StackFlow) | 29 hands-on HTML, CSS & JS labs |
+| DSA | [Algorithmics-Foundations](https://github.com/AbhishekGiri04/Algorithmics-Foundations) | Structured DSA & interview prep |
+| DSA | [DSAPathway](https://github.com/AbhishekGiri04/DSAPathway) | C++ DSA roadmap to interview readiness |
+| DSA | [CODEFORCES](https://github.com/AbhishekGiri04/CODEFORCES) | Codeforces — Newbie → Pupil journey |
+| AI/ML | [NeuroStack](https://github.com/AbhishekGiri04/NeuroStack) | AI · ML · Deep Learning · NLP · CV · Transformers |
+| Systems | [buildInC](https://github.com/AbhishekGiri04/buildInC) | C from scratch — pointers, memory, DSA |
+| Systems | [CppPathway](https://github.com/AbhishekGiri04/CppPathway) | C++17 — OOP, STL, templates, competitive |
+| Systems | [PythonPathway](https://github.com/AbhishekGiri04/PythonPathway) | Python basics to advanced — interview focused |
+| Systems | [Compiler-Construction](https://github.com/AbhishekGiri04/Compiler-Construction) | 20 Lex/Flex & Yacc compiler design labs |
+| Tools | [gitforge](https://github.com/AbhishekGiri04/gitforge) | Git & GitHub — industry workflows & best practices |
 
 </div>
 
@@ -170,9 +170,9 @@ CodeHub/
 
 <div align="center">
 
-| 📁 Repos | 🧠 LC Solved | 🏆 Hackathons | 🔥 Streak |
-|:--------:|:-----------:|:-------------:|:---------:|
-| 11+ | 650+ | 6× Finalist | 366+ days |
+| Repos | LC Solved | Hackathons | Streak |
+|:-----:|:---------:|:----------:|:------:|
+| 10+ | 650+ | 6× Finalist | 366+ days |
 
 </div>
 
@@ -216,7 +216,7 @@ vercel
 vercel --prod
 ```
 
-**Live URL:** [agxdev.vercel.app](https://agxdev.vercel.app)
+**Live URL:** [codehubpro.vercel.app](https://codehubpro.vercel.app)
 
 <br/>
 
@@ -249,8 +249,8 @@ vercel --prod
 <a href="https://leetcode.com/u/AbhishekGiri04/">
   <img src="https://img.shields.io/badge/LeetCode-650%2B-ffa116?style=for-the-badge&logo=leetcode&logoColor=white" alt="LeetCode"/>
 </a>
-<a href="https://agxdev.vercel.app">
-  <img src="https://img.shields.io/badge/Website-agxdev.vercel.app-4f8ef7?style=for-the-badge&logo=vercel&logoColor=white" alt="Website"/>
+<a href="https://codehubpro.vercel.app">
+  <img src="https://img.shields.io/badge/Website-codehubpro.vercel.app-4f8ef7?style=for-the-badge&logo=vercel&logoColor=white" alt="Website"/>
 </a>
 <a href="mailto:abhishekgiri1978@gmail.com">
   <img src="https://img.shields.io/badge/Email-abhishekgiri1978@gmail.com-ec4899?style=for-the-badge&logo=gmail&logoColor=white" alt="Email"/>
