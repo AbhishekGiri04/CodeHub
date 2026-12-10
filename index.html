@@ -1,0 +1,961 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<meta name="description" content="CodeHub — One hub. All the knowledge. Structured learning repositories by Abhishek Giri."/>
+<meta name="author" content="Abhishek Giri"/>
+<meta property="og:title" content="CodeHub — Abhishek Giri"/>
+<meta property="og:type" content="website"/>
+<title>CodeHub — Abhishek Giri</title>
+<!-- Favicon from Pinterest image -->
+<link rel="icon" type="image/png" href="https://i.pinimg.com/736x/70/c0/00/70c000047eff1755cb998c3d69e90ed3.jpg"/>
+<link rel="apple-touch-icon" href="https://i.pinimg.com/736x/70/c0/00/70c000047eff1755cb998c3d69e90ed3.jpg"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<style>
+/* ── TOKENS ── */
+:root {
+  --bg:      #060810;
+  --bg2:     #0a0d18;
+  --surface: #0d1120;
+  --s2:      #111827;
+  --border:  #1e2a3a;
+  --b2:      #263347;
+  --text:    #f0f4ff;
+  --text2:   #94a3b8;
+  --muted:   #4b5a72;
+  --blue:    #4f8ef7;
+  --violet:  #8b5cf6;
+  --cyan:    #06b6d4;
+  --green:   #10b981;
+  --orange:  #f59e0b;
+  --pink:    #ec4899;
+  --red:     #ef4444;
+  --r: 12px; --rsm: 7px;
+  --nav: 64px;
+  --t: .2s cubic-bezier(.4,0,.2,1);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:var(--nav);font-size:16px;scroll-timeline:view()}
+body{background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;min-height:100vh;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+::selection{background:rgba(79,142,247,.35);color:#fff}
+::-webkit-scrollbar{width:5px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:var(--b2);border-radius:3px}
+
+/* ── CROSS-LINE BACKGROUND ── */
+.cross-bg{
+  position:fixed;inset:0;z-index:0;pointer-events:none;
+  background-image:
+    linear-gradient(rgba(79,142,247,.04) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(79,142,247,.04) 1px,transparent 1px);
+  background-size:56px 56px;
+  animation:gridFlow 20s linear infinite;
+}
+@keyframes gridFlow{0%{background-position:0 0}100%{background-position:56px 56px}}
+.cross-bg::after{
+  content:'';position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse 80% 50% at 20% 20%,rgba(139,92,246,.08) 0%,transparent 60%),
+    radial-gradient(ellipse 60% 40% at 80% 80%,rgba(6,182,212,.08) 0%,transparent 60%),
+    radial-gradient(ellipse 50% 60% at 50% 50%,rgba(79,142,247,.04) 0%,transparent 70%);
+  animation:gradientShift 15s ease-in-out infinite;
+}
+
+/* ── NAV ── */
+header{
+  position:sticky;top:0;z-index:100;height:var(--nav);
+  background:rgba(6,8,16,.82);
+  backdrop-filter:blur(20px) saturate(1.6);
+  -webkit-backdrop-filter:blur(20px) saturate(1.6);
+  border-bottom:1px solid var(--border);
+}
+.nav-wrap{max-width:1160px;margin:0 auto;padding:0 24px;height:100%;display:flex;align-items:center;gap:28px}
+.logo{
+  font-family:'JetBrains Mono',monospace;font-size:15px;font-weight:700;
+  color:var(--text);text-decoration:none;display:flex;align-items:center;gap:9px;flex-shrink:0;
+}
+.logo-icon{
+  width:30px;height:30px;border-radius:8px;overflow:hidden;flex-shrink:0;
+  border:1px solid rgba(79,142,247,.3);
+}
+.logo-icon img{width:100%;height:100%;object-fit:cover}
+.logo-dot{width:7px;height:7px;border-radius:50%;background:var(--green);animation:blink 2.2s infinite;flex-shrink:0}
+@keyframes blink{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.25;transform:scale(.7)}}
+
+.nav-links{display:flex;align-items:center;gap:2px}
+.nav-links a{
+  font-size:13.5px;font-weight:500;color:var(--text2);text-decoration:none;
+  padding:6px 13px;border-radius:var(--rsm);
+  transition:color var(--t),background var(--t);
+}
+.nav-links a:hover{color:var(--text);background:rgba(255,255,255,.05)}
+.nav-links a.active{color:var(--blue)}
+
+.nav-right{margin-left:auto;display:flex;align-items:center;gap:8px}
+.btn-ghost{
+  display:inline-flex;align-items:center;gap:6px;
+  font-size:13px;font-weight:500;color:var(--text2);
+  border:1px solid var(--b2);border-radius:var(--rsm);
+  padding:6px 14px;text-decoration:none;background:transparent;
+  transition:color var(--t),border-color var(--t),background var(--t);
+  cursor:pointer;font-family:inherit;
+}
+.btn-ghost:hover{color:var(--text);border-color:var(--blue);background:rgba(79,142,247,.07)}
+.btn-nav-cta{
+  display:inline-flex;align-items:center;gap:6px;
+  font-size:13px;font-weight:600;color:#fff;
+  background:linear-gradient(135deg,var(--blue),var(--violet));
+  border:none;border-radius:var(--rsm);padding:7px 18px;
+  text-decoration:none;cursor:pointer;font-family:inherit;
+  box-shadow:0 2px 12px rgba(79,142,247,.3);
+  transition:opacity var(--t),transform var(--t),box-shadow var(--t);
+}
+.btn-nav-cta:hover{opacity:.88;transform:translateY(-1px);box-shadow:0 4px 20px rgba(79,142,247,.4)}
+
+.ham{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:6px}
+.ham span{display:block;width:20px;height:2px;background:var(--text2);border-radius:2px;transition:transform var(--t),opacity var(--t)}
+.ham.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.ham.open span:nth-child(2){opacity:0}
+.ham.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.mob-menu{
+  display:none;flex-direction:column;gap:2px;
+  padding:10px 16px 18px;border-top:1px solid var(--border);
+  background:rgba(6,8,16,.97);
+  position:sticky;top:var(--nav);z-index:99;
+}
+.mob-menu.open{display:flex}
+.mob-menu a{font-size:14px;font-weight:500;color:var(--text2);text-decoration:none;padding:10px 12px;border-radius:var(--rsm);transition:color var(--t),background var(--t)}
+.mob-menu a:hover{color:var(--text);background:rgba(255,255,255,.04)}
+.mob-menu .btn-nav-cta{margin-top:8px;justify-content:center}
+
+/* ── LAYOUT ── */
+.wrap{position:relative;z-index:2;max-width:1160px;margin:0 auto;padding:0 24px}
+
+/* ── HERO ── */
+.hero{padding:96px 0 80px;position:relative;z-index:2}
+.hero-grid{display:grid;grid-template-columns:1fr 400px;gap:60px;align-items:center}
+.dev-card{background:var(--surface);border:1px solid var(--border);border-radius:16px;overflow:hidden;box-shadow:0 24px 64px rgba(0,0,0,.5),0 0 0 1px rgba(79,142,247,.08);font-family:'JetBrains Mono',monospace}
+.dev-card-bar{display:flex;align-items:center;gap:8px;padding:11px 16px;background:var(--s2);border-bottom:1px solid var(--border)}
+.dc-dots{display:flex;gap:6px}
+.dc-dots span{width:10px;height:10px;border-radius:50%}
+.dc-dots span:nth-child(1){background:#ff5f57}
+.dc-dots span:nth-child(2){background:#febc2e}
+.dc-dots span:nth-child(3){background:#28c840}
+.dc-file{font-size:11px;color:var(--muted);margin-left:6px}
+.dev-card-body{padding:18px 22px 4px}
+.dc-line{font-size:12px;line-height:1.95;white-space:nowrap;overflow:hidden}
+.dc-c{color:var(--muted)}
+.dc-k{color:var(--violet)}
+.dc-s{color:var(--green)}
+.dc-n{color:var(--orange)}
+.dc-p{color:var(--blue)}
+.dc-t{color:var(--pink)}
+.dc-w{color:var(--text2)}
+.dev-card-skills{margin:12px 22px 20px;background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:14px 16px;display:flex;flex-direction:column;gap:9px}
+.dc-sk{display:flex;align-items:center;gap:10px}
+.dc-sk-l{font-size:10.5px;color:var(--text2);width:60px;flex-shrink:0}
+.dc-sk-bar{flex:1;height:3px;background:var(--border);border-radius:2px;overflow:hidden}
+.dc-sk-fill{height:100%;border-radius:2px;animation:bfill 1.6s cubic-bezier(.4,0,.2,1) var(--d,0ms) both}
+@keyframes bfill{from{width:0}}
+.dc-cursor{display:inline-block;width:6px;height:13px;background:var(--blue);border-radius:1px;animation:blink .9s step-end infinite;vertical-align:middle;margin-left:1px}
+@media(max-width:1000px){.hero-grid{grid-template-columns:1fr}}
+@media(max-width:640px){.dev-card{display:none}}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:8px;
+  background:rgba(79,142,247,.08);border:1px solid rgba(79,142,247,.2);
+  border-radius:100px;padding:8px 18px;
+  font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--blue);font-family:'JetBrains Mono',monospace;margin-bottom:36px;
+}
+.hero-badge .live{width:6px;height:6px;border-radius:50%;background:var(--green);animation:blink 2s infinite}
+.hero-title{
+  font-size:clamp(44px,8vw,88px);font-weight:950;line-height:1.08;
+  letter-spacing:-.06em;margin-bottom:12px;
+}
+.hero-name{
+  background:linear-gradient(120deg,#fff 0%,#d0dcff 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+.hero-tagline{
+  font-size:clamp(32px,5vw,56px);font-weight:800;line-height:1.15;
+  letter-spacing:-.04em;margin-bottom:28px;
+  background:linear-gradient(120deg,var(--blue) 0%,var(--violet) 35%,var(--pink) 70%,var(--cyan) 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  background-size:200% 200%;animation:gradshift 6s ease infinite;
+}
+@keyframes gradshift{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+@keyframes gradientShift{0%,100%{opacity:.5}50%{opacity:1}}
+.hero-sub{font-size:17.5px;color:var(--text2);max-width:580px;margin-bottom:52px;line-height:1.8}
+.hero-ctas{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:88px}
+.btn-hero{
+  display:inline-flex;align-items:center;gap:10px;
+  font-size:15.5px;font-weight:700;color:#fff;
+  background:linear-gradient(135deg,var(--blue),var(--violet));
+  border:none;border-radius:var(--r);padding:16px 36px;
+  text-decoration:none;cursor:pointer;font-family:inherit;
+  box-shadow:0 6px 28px rgba(79,142,247,.4);
+  transition:transform var(--t),box-shadow var(--t);
+}
+.btn-hero:hover{transform:translateY(-4px);box-shadow:0 12px 40px rgba(79,142,247,.5)}
+.btn-hero-2{
+  display:inline-flex;align-items:center;gap:10px;
+  font-size:15.5px;font-weight:600;color:var(--text2);
+  background:rgba(255,255,255,.06);border:1.5px solid var(--b2);
+  border-radius:var(--r);padding:16px 36px;
+  text-decoration:none;cursor:pointer;font-family:inherit;
+  transition:color var(--t),border-color var(--t),background var(--t),transform var(--t);
+}
+.btn-hero-2:hover{color:var(--text);background:rgba(255,255,255,.12);border-color:var(--blue);transform:translateY(-4px)}
+
+/* stats */
+.stats-row{display:flex;gap:0;border:1.5px solid var(--border);border-radius:var(--r);background:var(--surface);overflow:hidden;max-width:720px}
+.stat{flex:1;min-width:140px;padding:28px 20px;text-align:center;border-right:1.5px solid var(--border)}
+.stat:last-child{border-right:none}
+.stat-n{font-size:32px;font-weight:900;font-family:'JetBrains Mono',monospace;letter-spacing:-.05em;margin-bottom:6px}
+.stat-l{font-size:12.5px;color:var(--text2);font-weight:600;letter-spacing:.03em;text-transform:uppercase}
+
+/* ── SECTION BASE ── */
+section{padding:100px 0;position:relative;z-index:2}
+section+section{border-top:1px solid var(--border)}
+.sec-eye{font-size:12px;font-weight:800;letter-spacing:.15em;text-transform:uppercase;font-family:'JetBrains Mono',monospace;margin-bottom:14px}
+.sec-title{font-size:clamp(32px,5vw,48px);font-weight:900;letter-spacing:-.04em;line-height:1.15;margin-bottom:16px}
+.sec-sub{font-size:16px;color:var(--text2);max-width:580px;line-height:1.75}
+.sec-head{margin-bottom:60px}
+
+/* ── FILTER BAR ── */
+.filters{
+  display:flex;gap:6px;flex-wrap:wrap;margin-bottom:44px;
+  background:var(--surface);border:1.5px solid var(--border);
+  border-radius:14px;padding:6px;
+  width:fit-content;
+}
+.fbtn{
+  display:inline-flex;align-items:center;gap:7px;
+  padding:8px 18px;border:1.5px solid transparent;background:transparent;
+  color:var(--text2);border-radius:10px;font-family:inherit;
+  font-size:13px;font-weight:600;cursor:pointer;letter-spacing:.02em;
+  transition:color var(--t),border-color var(--t),background var(--t),transform var(--t),box-shadow var(--t);
+  position:relative;
+}
+.fbtn-dot{
+  width:7px;height:7px;border-radius:50%;flex-shrink:0;
+  background:var(--border);transition:background var(--t),box-shadow var(--t);
+}
+.fbtn:hover{color:var(--text);background:rgba(255,255,255,.05)}
+.fbtn.on{color:#fff;border-color:transparent;transform:none}
+.fbtn[data-f="all"].on  {background:rgba(255,255,255,.1);color:var(--text);border-color:var(--b2)}
+.fbtn[data-f="web"].on  {background:rgba(79,142,247,.18);color:var(--blue);border-color:rgba(79,142,247,.35);box-shadow:0 2px 12px rgba(79,142,247,.2)}
+.fbtn[data-f="dsa"].on  {background:rgba(139,92,246,.18);color:var(--violet);border-color:rgba(139,92,246,.35);box-shadow:0 2px 12px rgba(139,92,246,.2)}
+.fbtn[data-f="ai"].on   {background:rgba(6,182,212,.18);color:var(--cyan);border-color:rgba(6,182,212,.35);box-shadow:0 2px 12px rgba(6,182,212,.2)}
+.fbtn[data-f="systems"].on{background:rgba(245,158,11,.18);color:var(--orange);border-color:rgba(245,158,11,.35);box-shadow:0 2px 12px rgba(245,158,11,.2)}
+.fbtn[data-f="tools"].on{background:rgba(236,72,153,.18);color:var(--pink);border-color:rgba(236,72,153,.35);box-shadow:0 2px 12px rgba(236,72,153,.2)}
+.fbtn[data-f="all"].on .fbtn-dot  {background:var(--text2)}
+.fbtn[data-f="web"].on .fbtn-dot  {background:var(--blue);box-shadow:0 0 6px var(--blue)}
+.fbtn[data-f="dsa"].on .fbtn-dot  {background:var(--violet);box-shadow:0 0 6px var(--violet)}
+.fbtn[data-f="ai"].on .fbtn-dot   {background:var(--cyan);box-shadow:0 0 6px var(--cyan)}
+.fbtn[data-f="systems"].on .fbtn-dot{background:var(--orange);box-shadow:0 0 6px var(--orange)}
+.fbtn[data-f="tools"].on .fbtn-dot{background:var(--pink);box-shadow:0 0 6px var(--pink)}
+
+/* ── REPO CARDS ── */
+.repo-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:20px}
+.rcard{
+  background:var(--surface);border:1.5px solid var(--border);
+  border-radius:var(--r);padding:28px;
+  text-decoration:none;color:inherit;display:flex;flex-direction:column;gap:16px;
+  transition:border-color var(--t),background var(--t),transform var(--t),box-shadow var(--t);
+  position:relative;overflow:hidden;
+}
+.rcard::before{
+  content:'';position:absolute;inset:0;opacity:0;
+  transition:opacity var(--t);border-radius:var(--r);
+}
+.rcard:hover{transform:translateY(-6px);box-shadow:0 20px 48px rgba(0,0,0,.5)}
+.rcard:hover::before{opacity:1}
+
+/* per-domain glow */
+.rcard[data-b="web"]{--gc:rgba(79,142,247,.12)}
+.rcard[data-b="dsa"]{--gc:rgba(139,92,246,.12)}
+.rcard[data-b="ai"]{--gc:rgba(6,182,212,.12)}
+.rcard[data-b="systems"]{--gc:rgba(245,158,11,.12)}
+.rcard[data-b="tools"]{--gc:rgba(236,72,153,.12)}
+.rcard:hover{border-color:var(--gc,var(--b2));box-shadow:0 20px 48px rgba(0,0,0,.5),0 0 1px var(--gc,transparent)}
+.rcard::before{background:radial-gradient(ellipse at top left,var(--gc,transparent) 0%,transparent 70%)}
+
+.rcard-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.rcard-icon{
+  width:52px;height:52px;border-radius:14px;flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;font-size:24px;
+  box-shadow:inset 0 0 0 2px rgba(255,255,255,.08);
+  backdrop-filter:blur(8px);
+  transition:transform var(--t),box-shadow var(--t);
+}
+.rcard:hover .rcard-icon{transform:scale(1.1);box-shadow:inset 0 0 0 2px rgba(255,255,255,.15),0 4px 12px rgba(0,0,0,.2)}
+.rcard-name{font-size:16px;font-weight:800;color:var(--text);letter-spacing:-.02em;margin-top:3px}
+.badge{
+  font-size:11px;font-weight:700;font-family:'JetBrains Mono',monospace;
+  padding:4px 11px;border-radius:6px;white-space:nowrap;flex-shrink:0;
+}
+.b-web    {background:rgba(79,142,247,.12); color:var(--blue)}
+.b-dsa    {background:rgba(139,92,246,.12); color:var(--violet)}
+.b-ai     {background:rgba(6,182,212,.12);  color:var(--cyan)}
+.b-systems{background:rgba(245,158,11,.12); color:var(--orange)}
+.b-tools  {background:rgba(236,72,153,.12); color:var(--pink)}
+
+.rcard-desc{font-size:14px;color:var(--text2);line-height:1.7;flex:1}
+.rcard-foot{display:flex;align-items:center;justify-content:space-between;padding-top:6px;border-top:1px solid var(--border)}
+.rcard-link{font-size:12px;color:var(--muted);font-family:'JetBrains Mono',monospace}
+.rcard-arr{font-size:16px;color:var(--muted);transition:color var(--t),transform var(--t)}
+.rcard:hover .rcard-arr{color:var(--text);transform:translateX(5px)}
+
+/* ── ABOUT ── */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:68px;align-items:start}
+.about-p{font-size:15.5px;color:var(--text2);line-height:1.85;margin-bottom:22px}
+.about-p:last-of-type{margin-bottom:0}
+.links-list{display:flex;flex-direction:column;gap:10px;margin-top:36px}
+.litem{
+  display:flex;align-items:center;gap:14px;
+  font-size:14px;color:var(--text2);text-decoration:none;
+  padding:13px 18px;border:1.5px solid var(--border);border-radius:var(--rsm);
+  background:var(--surface);
+  transition:color var(--t),border-color var(--t),background var(--t),transform var(--t);
+}
+.litem:hover{color:var(--text);border-color:var(--blue);background:rgba(79,142,247,.06);transform:translateX(5px)}
+.litem-ico{width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:15px}
+.litem-label{font-weight:700;flex:1}
+.litem-val{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--muted)}
+
+/* profile card */
+.pcard{
+  background:linear-gradient(145deg,var(--s2) 0%,var(--surface) 100%);
+  border:1.5px solid var(--border);border-radius:18px;padding:36px;
+  display:flex;flex-direction:column;gap:28px;
+  box-shadow:0 24px 68px rgba(0,0,0,.35);
+}
+.pcard-top{display:flex;align-items:center;gap:20px}
+.pcard-av{
+  width:72px;height:72px;border-radius:50%;flex-shrink:0;
+  background:linear-gradient(135deg,var(--blue),var(--violet),var(--pink));
+  display:flex;align-items:center;justify-content:center;
+  font-size:24px;font-weight:900;color:#fff;font-family:'JetBrains Mono',monospace;
+  box-shadow:0 6px 24px rgba(79,142,247,.5);
+}
+.pcard-name{font-size:18px;font-weight:900;letter-spacing:-.03em}
+.pcard-handle{font-size:13.5px;color:var(--text2);font-family:'JetBrains Mono',monospace;margin-top:4px}
+.pcard-bio{font-size:14.5px;color:var(--text2);line-height:1.78}
+.pcard-stats{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.pstat{
+  background:var(--bg2);border:1.5px solid var(--border);
+  border-radius:12px;padding:16px 18px;
+}
+.pstat-n{font-size:24px;font-weight:900;font-family:'JetBrains Mono',monospace;letter-spacing:-.05em}
+.pstat-l{font-size:12px;color:var(--text2);margin-top:4px;font-weight:600}
+.pcard-status{
+  display:flex;align-items:center;gap:9px;
+  font-size:13.5px;color:var(--text2);
+  padding-top:18px;border-top:1.5px solid var(--border);
+}
+.sdot{width:7px;height:7px;border-radius:50%;background:var(--green);animation:blink 2s infinite;flex-shrink:0}
+
+/* ── FOOTER ── */
+footer{border-top:1px solid var(--border);position:relative;z-index:2}
+.foot-main{display:grid;grid-template-columns:1.5fr 2fr;gap:68px;padding:68px 0}
+.foot-logo{font-family:'JetBrains Mono',monospace;font-size:15px;font-weight:800;color:var(--text);display:flex;align-items:center;gap:9px;margin-bottom:16px}
+.foot-desc{font-size:14px;color:var(--text2);line-height:1.75;max-width:280px;margin-bottom:26px}
+.foot-socials{display:flex;gap:16px}
+.fsoc{color:var(--muted);text-decoration:none;transition:color var(--t),transform var(--t);display:flex;align-items:center}
+.fsoc:hover{color:var(--text);transform:translateY(-3px)}
+.foot-cols{display:grid;grid-template-columns:repeat(3,1fr);gap:40px}
+.fcol-title{font-size:14px;font-weight:800;color:var(--text);margin-bottom:18px;text-transform:uppercase;letter-spacing:.05em}
+.fcol ul{list-style:none;display:flex;flex-direction:column;gap:11px}
+.fcol a{font-size:14px;color:var(--text2);text-decoration:none;transition:color var(--t),transform var(--t)}
+.fcol a:hover{color:var(--text);transform:translateX(3px)}
+.foot-bottom{
+  border-top:1px solid var(--border);padding:22px 0;
+  display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;
+}
+.foot-copy{font-size:13.5px;color:var(--muted)}
+.foot-live{display:flex;align-items:center;gap:7px;font-size:13.5px;color:var(--muted)}
+.foot-live .sdot{animation:blink 2s infinite}
+
+/* ── REVEAL ── */
+.rv{opacity:0;transform:translateY(20px);transition:opacity .7s cubic-bezier(.25,.46,.45,.94) var(--d,0ms),transform .7s cubic-bezier(.25,.46,.45,.94) var(--d,0ms)}
+.rv.in{opacity:1;transform:translateY(0)}
+
+/* ── PAGE LOAD ANIMATIONS ── */
+@keyframes fadeInScale{from{opacity:0;transform:scale(.95)}to{opacity:1;transform:scale(1)}}
+@keyframes slideInRight{from{opacity:0;transform:translateX(30px)}to{opacity:1;transform:translateX(0)}}
+@keyframes slideInLeft{from{opacity:0;transform:translateX(-30px)}to{opacity:1;transform:translateX(0)}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes shimmer{0%{background-position:200% center}100%{background-position:-200% center}}
+
+.hero{animation:fadeInScale .8s cubic-bezier(.25,.46,.45,.94)}
+.hero-title{animation:slideInRight .9s cubic-bezier(.25,.46,.45,.94) .1s both}
+.hero-tagline{animation:slideInRight .9s cubic-bezier(.25,.46,.45,.94) .15s both}
+.hero-sub{animation:slideInRight .9s cubic-bezier(.25,.46,.45,.94) .2s both}
+.hero-ctas{animation:slideInRight .9s cubic-bezier(.25,.46,.45,.94) .25s both}
+.stats-row{animation:fadeInScale .9s cubic-bezier(.25,.46,.45,.94) .35s both}
+
+/* Floating animation for elements */
+.hero-badge{animation:float 3s ease-in-out infinite}
+
+/* Button hover animations */
+.btn-hero{position:relative;overflow:hidden}
+.btn-hero::before{content:'';position:absolute;top:50%;left:50%;width:0;height:0;border-radius:50%;background:rgba(255,255,255,.2);transform:translate(-50%,-50%);transition:width .6s,height .6s}
+.btn-hero:hover::before{width:300px;height:300px}
+
+.btn-hero-2{position:relative}
+.btn-hero-2::after{content:'';position:absolute;inset:0;border-radius:var(--r);background:linear-gradient(45deg,transparent,rgba(255,255,255,.1),transparent);opacity:0;transition:opacity var(--t)}
+.btn-hero-2:hover::after{opacity:1}
+
+/* Repository card stagger animation */
+@keyframes cardSlideIn{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+.rcard{animation:cardSlideIn .6s cubic-bezier(.34,.1,.68,.55) var(--d,0ms) backwards}
+
+.fbtn.on{animation:pulse .35s cubic-bezier(.34,.1,.68,.55)}
+
+@keyframes pulse{0%{transform:scale(.95)}50%{transform:scale(1.05)}100%{transform:scale(1)}}
+
+/* Icon glow on hover */
+.rcard-icon{transition:all .4s cubic-bezier(.34,.1,.68,.55)}
+.rcard:hover .rcard-icon{animation:iconGlow .6s ease-out}
+
+@keyframes iconGlow{0%{filter:drop-shadow(0 0 0 rgba(255,255,255,0))}100%{filter:drop-shadow(0 0 8px rgba(255,255,255,.3))}}
+
+/* Profile card animation */
+.pcard{animation:slideInLeft .8s cubic-bezier(.25,.46,.45,.94) .2s both}
+
+/* Section heading animations */
+.sec-head{animation:fadeInScale .8s cubic-bezier(.25,.46,.45,.94)}
+.sec-eye{position:relative}
+.sec-eye::after{content:'';position:absolute;bottom:-4px;left:0;width:0;height:2px;background:var(--blue);transition:width .6s cubic-bezier(.34,.1,.68,.55)}
+.sec-head:hover .sec-eye::after{width:100%}
+
+/* Link hover animations */
+.litem{position:relative}
+.litem::before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(79,142,247,0),rgba(79,142,247,.1),rgba(79,142,247,0));opacity:0;transition:opacity .4s;border-radius:var(--rsm)}
+.litem:hover::before{opacity:1}
+
+/* Footer link animations */
+.fcol a{position:relative;display:inline-block}
+.fcol a::after{content:'';position:absolute;bottom:-2px;left:0;width:0;height:1.5px;background:var(--text);transition:width .3s cubic-bezier(.34,.1,.68,.55)}
+.fcol a:hover::after{width:100%}
+
+/* ── BTT ── */
+#btt{
+  position:fixed;bottom:28px;right:28px;z-index:50;
+  width:42px;height:42px;border-radius:50%;
+  background:var(--s2);border:1px solid var(--b2);
+  color:var(--text2);font-size:16px;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  opacity:0;pointer-events:none;
+  transition:opacity var(--t),transform var(--t),background var(--t);
+}
+#btt.show{opacity:1;pointer-events:auto}
+#btt:hover{background:var(--b2);color:var(--text);transform:translateY(-3px)}
+
+/* ── CMD PALETTE ── */
+.cmd-ov{
+  position:fixed;inset:0;background:rgba(0,0,0,.6);
+  display:none;align-items:flex-start;justify-content:center;
+  padding-top:12vh;z-index:200;backdrop-filter:blur(6px);
+}
+.cmd-ov.open{display:flex}
+.cmd-box{
+  background:var(--s2);border:1px solid var(--b2);
+  border-radius:var(--r);width:90%;max-width:500px;
+  overflow:hidden;box-shadow:0 32px 64px rgba(0,0,0,.6);
+}
+.cmd-in{
+  width:100%;background:transparent;border:none;
+  border-bottom:1px solid var(--border);padding:15px 18px;
+  color:var(--text);font-family:inherit;font-size:15px;
+}
+.cmd-in::placeholder{color:var(--muted)}
+.cmd-in:focus{outline:none}
+.cmd-res{max-height:380px;overflow-y:auto}
+.cmd-item{padding:13px 18px;border-bottom:1px solid var(--border);cursor:pointer;transition:background var(--t)}
+.cmd-item:last-child{border-bottom:none}
+.cmd-item:hover,.cmd-item.sel{background:rgba(79,142,247,.09)}
+.cmd-item-n{font-size:14px;font-weight:600;color:var(--text);margin-bottom:3px}
+.cmd-item-m{font-size:12px;color:var(--muted);font-family:'JetBrains Mono',monospace}
+
+/* ── RESPONSIVE ── */
+@media(max-width:900px){
+  .about-grid{grid-template-columns:1fr}
+  .foot-main{grid-template-columns:1fr;gap:36px}
+  .foot-cols{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:640px){
+  .nav-links{display:none}
+  .ham{display:flex}
+  .hero{padding:60px 0 48px}
+  .stats-row{flex-wrap:wrap}
+  .stat{min-width:50%;border-bottom:1px solid var(--border)}
+  .foot-cols{grid-template-columns:1fr 1fr}
+  #btt{bottom:16px;right:16px}
+}
+@media(max-width:480px){
+  .repo-grid{grid-template-columns:1fr}
+  .foot-cols{grid-template-columns:1fr}
+  .foot-bottom{flex-direction:column;align-items:flex-start}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
+  .rv{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<div class="cross-bg"></div>
+
+<!-- NAV -->
+<header>
+  <div class="nav-wrap">
+    <a href="#" class="logo">
+      <span class="logo-icon"><img src="https://i.pinimg.com/736x/70/c0/00/70c000047eff1755cb998c3d69e90ed3.jpg" alt="CodeHub"/></span>
+      &lt;CodeHub/&gt;
+      <span class="logo-dot"></span>
+    </a>
+    <nav class="nav-links">
+      <a href="#repos">Repos</a>
+      <a href="#about">About</a>
+      <a href="https://agxdev.vercel.app/" target="_blank" style="display:inline-flex;align-items:center;gap:5px">Website<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></a>
+    </nav>
+    <div class="nav-right">
+      <a href="mailto:abhishekgiri1978@gmail.com" class="btn-ghost" onclick="window.location.href='mailto:abhishekgiri1978@gmail.com';return false;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 01-2.06 0L2 7"/></svg>Contact</a>
+      <a href="https://github.com/AbhishekGiri04" target="_blank" class="btn-nav-cta">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+        GitHub
+      </a>
+      <button class="ham" id="ham"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+<div class="mob-menu" id="mobMenu">
+  <a href="#repos">Repos</a>
+  <a href="#about">About</a>
+  <a href="https://agxdev.vercel.app/" target="_blank" style="display:inline-flex;align-items:center;gap:5px">Website<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></a>
+  <a href="https://github.com/AbhishekGiri04" target="_blank" class="btn-nav-cta">GitHub<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+</div>
+
+<!-- HERO -->
+<section class="hero" style="border-top:none">
+  <div class="wrap">
+    <div class="hero-grid">
+      <!-- LEFT -->
+      <div>
+        <div class="rv" style="--d:0ms">
+          <div class="hero-badge"><span class="live"></span>Open to opportunities &middot; Building in public</div>
+        </div>
+        <div class="rv" style="--d:60ms">
+          <h1 class="hero-title"><span class="hero-name">Abhishek Giri</span></h1>
+          <div class="hero-tagline">One Hub. All Knowledge.</div>
+        </div>
+        <div class="rv" style="--d:130ms">
+          <p class="hero-sub">A comprehensive platform for structured technical learning. Explore hands-on projects spanning systems programming, artificial intelligence, data structures, web development, and competitive programming.</p>
+        </div>
+        <div class="rv hero-ctas" style="--d:200ms">
+          <a href="#repos" class="btn-hero">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h7"/></svg>
+            Browse Repos
+          </a>
+          <a href="https://agxdev.vercel.app/" target="_blank" class="btn-hero-2">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/></svg>
+            Website
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+          </a>
+        </div>
+        <div class="rv" style="--d:270ms">
+          <div class="stats-row">
+            <div class="stat"><div class="stat-n" style="color:var(--blue)">10+</div><div class="stat-l">Repos</div></div>
+            <div class="stat"><div class="stat-n" style="color:var(--violet)">650+</div><div class="stat-l">LC Solved</div></div>
+            <div class="stat"><div class="stat-n" style="color:var(--cyan)">6×</div><div class="stat-l">Hackathon Finalist</div></div>
+            <div class="stat"><div class="stat-n" style="color:var(--green)">MIT</div><div class="stat-l">Open Source</div></div>
+          </div>
+        </div>
+      </div>
+      <!-- RIGHT: DEV CARD -->
+      <div class="rv" style="--d:160ms">
+        <div class="dev-card">
+          <div class="dev-card-bar">
+            <div class="dc-dots"><span></span><span></span><span></span></div>
+            <span class="dc-file">abhishek.json</span>
+          </div>
+          <div class="dev-card-body">
+            <div class="dc-line"><span class="dc-w">{</span></div>
+            <div class="dc-line">&nbsp;&nbsp;<span class="dc-p">"name"</span><span class="dc-w">: </span><span class="dc-s">"Abhishek Giri"</span><span class="dc-w">,</span></div>
+            <div class="dc-line">&nbsp;&nbsp;<span class="dc-p">"role"</span><span class="dc-w">: </span><span class="dc-s">"SWE Intern @ Tara Infotech"</span><span class="dc-w">,</span></div>
+            <div class="dc-line">&nbsp;&nbsp;<span class="dc-p">"college"</span><span class="dc-w">: </span><span class="dc-s">"CSE'27 @ GEHU"</span><span class="dc-w">,</span></div>
+            <div class="dc-line">&nbsp;&nbsp;<span class="dc-p">"hackathons"</span><span class="dc-w">: </span><span class="dc-s">"6× Finalist"</span><span class="dc-w">,</span></div>
+            <div class="dc-line">&nbsp;&nbsp;<span class="dc-p">"leetcode"</span><span class="dc-w">: </span><span class="dc-n">650</span><span class="dc-w">,</span></div>
+            <div class="dc-line">&nbsp;&nbsp;<span class="dc-p">"streak"</span><span class="dc-w">: </span><span class="dc-s">"366+ days"</span><span class="dc-w">,</span></div>
+            <div class="dc-line">&nbsp;&nbsp;<span class="dc-p">"open_source"</span><span class="dc-w">: </span><span class="dc-k">true</span><span class="dc-w">,</span></div>
+            <div class="dc-line">&nbsp;&nbsp;<span class="dc-p">"status"</span><span class="dc-w">: </span><span class="dc-s">"available"</span></div>
+            <div class="dc-line"><span class="dc-w">}</span><span class="dc-cursor"></span></div>
+          </div>
+          <div class="dev-card-skills">
+            <div class="dc-sk"><span class="dc-sk-l" style="color:var(--orange)">C / C++</span><div class="dc-sk-bar"><div class="dc-sk-fill" style="width:92%;background:var(--orange);--d:200ms"></div></div></div>
+            <div class="dc-sk"><span class="dc-sk-l" style="color:var(--blue)">Web</span><div class="dc-sk-bar"><div class="dc-sk-fill" style="width:85%;background:var(--blue);--d:300ms"></div></div></div>
+            <div class="dc-sk"><span class="dc-sk-l" style="color:var(--cyan)">AI / ML</span><div class="dc-sk-bar"><div class="dc-sk-fill" style="width:78%;background:var(--cyan);--d:400ms"></div></div></div>
+            <div class="dc-sk"><span class="dc-sk-l" style="color:var(--violet)">DSA</span><div class="dc-sk-bar"><div class="dc-sk-fill" style="width:88%;background:var(--violet);--d:500ms"></div></div></div>
+            <div class="dc-sk"><span class="dc-sk-l" style="color:var(--pink)">Python</span><div class="dc-sk-bar"><div class="dc-sk-fill" style="width:80%;background:var(--pink);--d:600ms"></div></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REPOS -->
+<section id="repos">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="sec-eye" style="color:var(--blue)">Technical Projects</div>
+      <h2 class="sec-title">Repositories & Labs</h2>
+      <p class="sec-sub">Deep-dive into real implementations. Each repository combines practical projects with comprehensive documentation, structured learning paths, and hands-on labs across multiple domains.</p>
+    </div>
+    <div class="filters rv" style="--d:60ms">
+      <button class="fbtn on" data-f="all"><span class="fbtn-dot"></span>All &nbsp;10</button>
+      <button class="fbtn" data-f="web"><span class="fbtn-dot"></span>Web</button>
+      <button class="fbtn" data-f="dsa"><span class="fbtn-dot"></span>DSA</button>
+      <button class="fbtn" data-f="ai"><span class="fbtn-dot"></span>AI / ML</button>
+      <button class="fbtn" data-f="systems"><span class="fbtn-dot"></span>Systems</button>
+      <button class="fbtn" data-f="tools"><span class="fbtn-dot"></span>Tools</button>
+    </div>
+    <div class="repo-grid" id="repoGrid"></div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="wrap">
+    <div class="about-grid">
+      <div class="rv">
+        <div class="sec-eye" style="color:var(--violet)">About</div>
+        <h2 class="sec-title">Building Practical<br>Technical Knowledge</h2>
+        <p class="about-p">Ex-SWE Intern at Tara Infotech (UK) &middot; 6&times; Hackathon Finalist &middot; CSE'27 at Graphic Era Hill University, Dehradun. I find it fascinating that everything — from search engines to payment systems — runs on 0s and 1s. That curiosity is what pulled me into Computer Science.</p>
+        <p class="about-p">I enjoy solving challenging problems, building full-stack applications, contributing to open source, and learning how real-world systems are designed and scaled. When I started learning DSA, I thought it was just create, traverse, search, and delete. A few hundred problems later, I realized it was really about learning how to think.</p>
+        <p class="about-p" style="font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--muted);background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:12px 16px;line-height:1.8"><span style="color:var(--green)">git</span> add .<br><span style="color:var(--green)">git</span> commit -m <span style="color:var(--orange)">&quot;Keep building. Keep learning.&quot;</span><br><span style="color:var(--green)">git</span> push origin main</p>
+        <div class="links-list">
+          <a href="https://github.com/AbhishekGiri04" target="_blank" class="litem">
+            <span class="litem-ico" style="background:rgba(255,255,255,.06)">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+            </span>
+            <span class="litem-label">GitHub</span>
+            <span class="litem-val">AbhishekGiri04</span>
+          </a>
+          <a href="https://www.linkedin.com/in/abhishekgiri04/" target="_blank" class="litem">
+            <span class="litem-ico" style="background:rgba(10,102,194,.15)">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="#0a66c2"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+            </span>
+            <span class="litem-label">LinkedIn</span>
+            <span class="litem-val">abhishekgiri04</span>
+          </a>
+          <a href="https://leetcode.com/u/AbhishekGiri04/" target="_blank" class="litem">
+            <span class="litem-ico" style="background:rgba(255,161,22,.12)">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="#ffa116"><path d="M13.483 0a1.374 1.374 0 0 0-.961.438L7.116 6.226l-3.854 4.126a5.266 5.266 0 0 0-1.209 2.104 5.35 5.35 0 0 0-.125.513 5.527 5.527 0 0 0 .062 2.362 5.83 5.83 0 0 0 .349 1.017 5.938 5.938 0 0 0 1.271 1.818l4.277 4.193.039.038c2.248 2.165 5.852 2.133 8.063-.074l2.396-2.392c.54-.54.54-1.414.003-1.955a1.378 1.378 0 0 0-1.951-.003l-2.396 2.392a3.021 3.021 0 0 1-4.205.038l-.02-.019-4.276-4.193c-.652-.64-.972-1.469-.948-2.263a2.68 2.68 0 0 1 .066-.523 2.545 2.545 0 0 1 .619-1.164L9.13 8.114c1.058-1.134 3.204-1.27 4.43-.278l3.501 2.831c.593.48 1.461.387 1.94-.207a1.384 1.384 0 0 0-.207-1.943l-3.5-2.831c-.8-.647-1.766-1.045-2.774-1.202l2.015-2.158A1.384 1.384 0 0 0 13.483 0zm-2.866 12.815a1.38 1.38 0 0 0-1.38 1.382 1.38 1.38 0 0 0 1.38 1.382H20.79a1.38 1.38 0 0 0 1.38-1.382 1.38 1.38 0 0 0-1.38-1.382z"/></svg>
+            </span>
+            <span class="litem-label">LeetCode</span>
+            <span class="litem-val">AbhishekGiri04</span>
+          </a>
+          <a href="https://agxdev.vercel.app/" target="_blank" class="litem">
+            <span class="litem-ico" style="background:rgba(6,182,212,.12)">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--cyan)" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/></svg>
+            </span>
+            <span class="litem-label">Website</span>
+            <span class="litem-val">agxdev.vercel.app</span>
+          </a>
+          <a href="https://portfolio-abhinova.vercel.app/" target="_blank" class="litem">
+            <span class="litem-ico" style="background:rgba(139,92,246,.12)">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--violet)" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+            </span>
+            <span class="litem-label">Portfolio</span>
+            <span class="litem-val">portfolio-abhinova.vercel.app</span>
+          </a>
+          <a href="mailto:abhishekgiri1978@gmail.com" class="litem">
+            <span class="litem-ico" style="background:rgba(236,72,153,.12)">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--pink)" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 01-2.06 0L2 7"/></svg>
+            </span>
+            <span class="litem-label">Email</span>
+            <span class="litem-val">abhishekgiri1978@gmail.com</span>
+          </a>
+        </div>
+      </div>
+      <div class="rv" style="--d:80ms">
+        <div class="pcard">
+          <div class="pcard-top">
+            <div class="pcard-av" style="background:url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQjuqemjEi5DGpwJjNte-tAJW6A-a-zYnvMucu8EOoIQ1wQctjOrcfFf1Q&s=10') center/cover;border:2px solid var(--border)">
+            </div>
+            <div>
+              <div class="pcard-name">Abhishek Giri</div>
+              <div class="pcard-handle">@AbhishekGiri04</div>
+            </div>
+          </div>
+          <p class="pcard-bio">Ex-SWE Intern @ Tara Infotech &middot; 6&times; Hackathon Finalist &middot; Competitive Programmer &middot; Full-Stack Dev &middot; Open Source Contributor &middot; CSE'27 @ GEHU, Dehradun</p>
+          <div class="pcard-stats">
+            <div class="pstat"><div class="pstat-n" style="color:var(--blue)">650+</div><div class="pstat-l">LC Problems</div></div>
+            <div class="pstat"><div class="pstat-n" style="color:var(--violet)">6×</div><div class="pstat-l">Hackathon Finalist</div></div>
+            <div class="pstat"><div class="pstat-n" style="color:var(--cyan)">366+</div><div class="pstat-l">Day Streak</div></div>
+            <div class="pstat"><div class="pstat-n" style="color:var(--green)">10+</div><div class="pstat-l">Repos</div></div>
+          </div>
+          <div class="pcard-status">
+            <span class="sdot"></span>
+            Open to opportunities &middot; Dehradun, India
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap">
+    <div class="foot-main">
+      <div>
+        <div class="foot-logo">
+          <span style="width:22px;height:22px;border-radius:6px;overflow:hidden;flex-shrink:0;display:inline-block"><img src="https://i.pinimg.com/736x/70/c0/00/70c000047eff1755cb998c3d69e90ed3.jpg" style="width:100%;height:100%;object-fit:cover" alt=""/></span>
+          &lt;CodeHub/&gt;
+        </div>
+        <p class="foot-desc">One hub. All the knowledge. Structured learning repositories across systems, AI, DSA, and web development.</p>
+        <div class="foot-socials">
+          <a href="https://github.com/AbhishekGiri04" target="_blank" class="fsoc" title="GitHub">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+          </a>
+          <a href="https://www.linkedin.com/in/abhishekgiri04/" target="_blank" class="fsoc" title="LinkedIn">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+          </a>
+          <a href="https://leetcode.com/u/AbhishekGiri04/" target="_blank" class="fsoc" title="LeetCode">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M13.483 0a1.374 1.374 0 0 0-.961.438L7.116 6.226l-3.854 4.126a5.266 5.266 0 0 0-1.209 2.104 5.35 5.35 0 0 0-.125.513 5.527 5.527 0 0 0 .062 2.362 5.83 5.83 0 0 0 .349 1.017 5.938 5.938 0 0 0 1.271 1.818l4.277 4.193.039.038c2.248 2.165 5.852 2.133 8.063-.074l2.396-2.392c.54-.54.54-1.414.003-1.955a1.378 1.378 0 0 0-1.951-.003l-2.396 2.392a3.021 3.021 0 0 1-4.205.038l-.02-.019-4.276-4.193c-.652-.64-.972-1.469-.948-2.263a2.68 2.68 0 0 1 .066-.523 2.545 2.545 0 0 1 .619-1.164L9.13 8.114c1.058-1.134 3.204-1.27 4.43-.278l3.501 2.831c.593.48 1.461.387 1.94-.207a1.384 1.384 0 0 0-.207-1.943l-3.5-2.831c-.8-.647-1.766-1.045-2.774-1.202l2.015-2.158A1.384 1.384 0 0 0 13.483 0zm-2.866 12.815a1.38 1.38 0 0 0-1.38 1.382 1.38 1.38 0 0 0 1.38 1.382H20.79a1.38 1.38 0 0 0 1.38-1.382 1.38 1.38 0 0 0-1.38-1.382z"/></svg>
+          </a>
+          <a href="mailto:abhishekgiri1978@gmail.com" class="fsoc" title="Email">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 01-2.06 0L2 7"/></svg>
+          </a>
+        </div>
+      </div>
+      <div class="foot-cols">
+        <div class="fcol">
+          <div class="fcol-title">Repositories</div>
+          <ul>
+            <li><a href="https://github.com/AbhishekGiri04/StackFlow" target="_blank">StackFlow</a></li>
+            <li><a href="https://github.com/AbhishekGiri04/NeuroStack" target="_blank">NeuroStack</a></li>
+            <li><a href="https://github.com/AbhishekGiri04/DSAPathway" target="_blank">DSAPathway</a></li>
+            <li><a href="https://github.com/AbhishekGiri04/CppPathway" target="_blank">CppPathway</a></li>
+            <li><a href="https://github.com/AbhishekGiri04/buildInC" target="_blank">buildInC</a></li>
+          </ul>
+        </div>
+        <div class="fcol">
+          <div class="fcol-title">More Repos</div>
+          <ul>
+            <li><a href="https://github.com/AbhishekGiri04/Algorithmics-Foundations" target="_blank">Algorithmics</a></li>
+            <li><a href="https://github.com/AbhishekGiri04/CODEFORCES" target="_blank">CODEFORCES</a></li>
+            <li><a href="https://github.com/AbhishekGiri04/PythonPathway" target="_blank">PythonPathway</a></li>
+            <li><a href="https://github.com/AbhishekGiri04/Compiler-Construction" target="_blank">Compiler</a></li>
+            <li><a href="https://github.com/AbhishekGiri04/gitforge" target="_blank">gitforge</a></li>
+          </ul>
+        </div>
+        <div class="fcol">
+          <div class="fcol-title">Connect</div>
+          <ul>
+            <li><a href="https://github.com/AbhishekGiri04" target="_blank">GitHub</a></li>
+            <li><a href="https://www.linkedin.com/in/abhishekgiri04/" target="_blank">LinkedIn</a></li>
+            <li><a href="https://leetcode.com/u/AbhishekGiri04/" target="_blank">LeetCode</a></li>
+            <li><a href="https://agxdev.vercel.app/" target="_blank">Website</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span class="foot-copy">© 2026 Abhishek Giri · MIT License</span>
+      <div class="foot-live"><span class="sdot"></span>Actively maintained</div>
+    </div>
+  </div>
+</footer>
+
+<button id="btt" aria-label="Back to top">↑</button>
+<div class="cmd-ov" id="cmdOv">
+  <div class="cmd-box">
+    <input class="cmd-in" id="cmdIn" placeholder="Search repos… (↑↓ navigate · ↵ open · Esc close)"/>
+    <div class="cmd-res" id="cmdRes"></div>
+  </div>
+</div>
+
+<script>
+const REPOS = [
+  {
+    id:'stackflow', name:'StackFlow', branch:'web',
+    url:'https://github.com/AbhishekGiri04/StackFlow',
+    desc:'29 hands-on HTML, CSS & JS labs — web fundamentals to modern patterns.',
+    icon:'<img src="https://cdn.dribbble.com/userupload/16488169/file/original-63846b87d5e1b30dd8410c06f26db67f.png?resize=752x&vertical=center" style="width:32px;height:32px;object-fit:cover;border-radius:6px"/>',
+    color:'var(--blue)', bg:'rgba(79,142,247,.12)'
+  },
+  {
+    id:'neurostack', name:'NeuroStack', branch:'ai',
+    url:'https://github.com/AbhishekGiri04/NeuroStack',
+    desc:'AI · ML · Deep Learning · NLP · CV · Transformers — full pipeline.',
+    icon:'<img src="https://t3.ftcdn.net/jpg/22/41/95/50/360_F_2241955014_y4AYpoq8Xi9sSmcnGVO1vUqpySoV7AZc.jpg" style="width:32px;height:32px;object-fit:cover;border-radius:6px"/>',
+    color:'var(--cyan)', bg:'rgba(6,182,212,.12)'
+  },
+  {
+    id:'algofound', name:'Algorithmics-Foundations', branch:'dsa',
+    url:'https://github.com/AbhishekGiri04/Algorithmics-Foundations',
+    desc:'Structured DSA & interview prep with proven patterns and solutions.',
+    icon:'<img src="https://cdn-icons-png.flaticon.com/512/2172/2172951.png" style="width:32px;height:32px;object-fit:contain;border-radius:6px"/>',
+    color:'var(--violet)', bg:'rgba(139,92,246,.12)'
+  },
+  {
+    id:'dsapathway', name:'DSAPathway', branch:'dsa',
+    url:'https://github.com/AbhishekGiri04/DSAPathway',
+    desc:'C++ DSA roadmap from foundations to interview readiness.',
+    icon:'<img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT-2gFBABKT91iBaMo060Xo12i0motoTANDmfE0bIGpi0ygwkg2ybmNImw&s=10" style="width:32px;height:32px;object-fit:contain;border-radius:6px"/>',
+    color:'var(--violet)', bg:'rgba(139,92,246,.12)'
+  },
+  {
+    id:'codeforces', name:'CODEFORCES', branch:'dsa',
+    url:'https://github.com/AbhishekGiri04/CODEFORCES',
+    desc:'Competitive programming journey: Newbie → Pupil on Codeforces.',
+    icon:'<img src="https://codeforces.com/codeforces.org/s/52388/images/codeforces-telegram-square-1024x1024.png" style="width:32px;height:32px;object-fit:cover;border-radius:6px"/>',
+    color:'var(--violet)', bg:'rgba(139,92,246,.12)'
+  },
+  {
+    id:'buildinc', name:'buildInC', branch:'systems',
+    url:'https://github.com/AbhishekGiri04/buildInC',
+    desc:'C from scratch — pointers, memory management, systems-level DSA.',
+    icon:'<img src="https://cdn.iconscout.com/icon/free/png-256/free-c-icon-svg-download-png-1175191.png?f=webp&w=128" style="width:32px;height:32px;object-fit:contain;border-radius:6px"/>',
+    color:'var(--orange)', bg:'rgba(245,158,11,.12)'
+  },
+  {
+    id:'cpppathway', name:'CppPathway', branch:'systems',
+    url:'https://github.com/AbhishekGiri04/CppPathway',
+    desc:'C++17 — OOP, STL, templates, and competitive programming patterns.',
+    icon:'<img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/1/18/ISO_C%2B%2B_Logo.svg/1920px-ISO_C%2B%2B_Logo.svg.png" style="width:32px;height:32px;object-fit:contain;border-radius:6px"/>',
+    color:'var(--orange)', bg:'rgba(245,158,11,.12)'
+  },
+  {
+    id:'pythonpath', name:'PythonPathway', branch:'systems',
+    url:'https://github.com/AbhishekGiri04/PythonPathway',
+    desc:'Python basics to advanced — interview focused with practical patterns.',
+    icon:'<img src="https://images.icon-icons.com/2699/PNG/512/python_logo_icon_168886.png" style="width:32px;height:32px;object-fit:contain;border-radius:6px"/>',
+    color:'var(--orange)', bg:'rgba(245,158,11,.12)'
+  },
+  {
+    id:'compiler', name:'Compiler-Construction', branch:'systems',
+    url:'https://github.com/AbhishekGiri04/Compiler-Construction',
+    desc:'20 Lex/Flex & Yacc labs — lexical analysis, parsing, code generation.',
+    icon:'<img src="https://elearn.daffodilvarsity.edu.bd/pluginfile.php/1294203/course/summary/CSE331.png" style="width:32px;height:32px;object-fit:cover;border-radius:6px"/>',
+    color:'var(--orange)', bg:'rgba(245,158,11,.12)'
+  },
+  {
+    id:'gitforge', name:'gitforge', branch:'tools',
+    url:'https://github.com/AbhishekGiri04/gitforge',
+    desc:'Git & GitHub — industry workflows, branching strategies & best practices.',
+    icon:'<img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRKMEbC3x5IZq_mJ1IB4__a8HV5xLyCYiavZt3fbXxL5A&s=10" style="width:32px;height:32px;object-fit:cover;border-radius:6px"/>',
+    color:'var(--pink)', bg:'rgba(236,72,153,.12)'
+  }
+];
+
+const LABEL = {web:'Web',dsa:'DSA',ai:'AI/ML',systems:'Systems',tools:'Tools'};
+const BCLS  = {web:'b-web',dsa:'b-dsa',ai:'b-ai',systems:'b-systems',tools:'b-tools'};
+let activeF = 'all';
+
+function renderRepos(){
+  const grid = document.getElementById('repoGrid');
+  const list = activeF==='all' ? REPOS : REPOS.filter(r=>r.branch===activeF);
+  grid.innerHTML='';
+  list.forEach((r,i)=>{
+    const a = document.createElement('a');
+    a.href=r.url; a.target='_blank'; a.rel='noopener noreferrer';
+    a.className='rcard rv'; a.dataset.b=r.branch;
+    a.style.setProperty('--d',(i*55)+'ms');
+    a.innerHTML=`
+      <div class="rcard-top">
+        <div style="display:flex;align-items:center;gap:10px">
+          <div class="rcard-icon" style="background:${r.bg};color:${r.color};padding:0;overflow:hidden">${r.icon}</div>
+          <span class="rcard-name">${r.name}</span>
+        </div>
+        <span class="badge ${BCLS[r.branch]}">${LABEL[r.branch]}</span>
+      </div>
+      <p class="rcard-desc">${r.desc}</p>
+      <div class="rcard-foot">
+        <span class="rcard-link">github.com/AbhishekGiri04</span>
+        <span class="rcard-arr">→</span>
+      </div>`;
+    grid.appendChild(a);
+  });
+  observeRv();
+}
+
+// filters
+document.querySelectorAll('.fbtn').forEach(b=>{
+  b.addEventListener('click',()=>{
+    document.querySelectorAll('.fbtn').forEach(x=>x.classList.remove('on'));
+    b.classList.add('on'); activeF=b.dataset.f; renderRepos();
+  });
+});
+
+// reveal
+function observeRv(){
+  const io=new IntersectionObserver(entries=>{
+    entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}});
+  },{threshold:0.08});
+  document.querySelectorAll('.rv:not(.in)').forEach(el=>io.observe(el));
+}
+
+// hamburger
+const ham=document.getElementById('ham'), mob=document.getElementById('mobMenu');
+ham.addEventListener('click',()=>{ham.classList.toggle('open');mob.classList.toggle('open')});
+mob.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{ham.classList.remove('open');mob.classList.remove('open')}));
+
+// back to top
+const btt=document.getElementById('btt');
+window.addEventListener('scroll',()=>btt.classList.toggle('show',scrollY>400),{passive:true});
+btt.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
+
+// active nav
+const secs=document.querySelectorAll('section[id]');
+const nls=document.querySelectorAll('.nav-links a');
+window.addEventListener('scroll',()=>{
+  let cur='';
+  secs.forEach(s=>{if(scrollY>=s.offsetTop-80)cur=s.id});
+  nls.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+cur));
+},{passive:true});
+
+// cmd palette
+const ov=document.getElementById('cmdOv'),ci=document.getElementById('cmdIn'),cr=document.getElementById('cmdRes');
+let si=-1;
+const openCmd=()=>{ov.classList.add('open');ci.focus();si=-1;renderCmd('')};
+const closeCmd=()=>ov.classList.remove('open');
+document.addEventListener('keydown',e=>{
+  if((e.metaKey||e.ctrlKey)&&e.key==='k'){e.preventDefault();ov.classList.contains('open')?closeCmd():openCmd()}
+  if(e.key==='Escape')closeCmd();
+  if(!ov.classList.contains('open'))return;
+  const items=cr.querySelectorAll('.cmd-item');
+  if(e.key==='ArrowDown'){e.preventDefault();si=Math.min(si+1,items.length-1);updSel(items)}
+  if(e.key==='ArrowUp'){e.preventDefault();si=Math.max(si-1,0);updSel(items)}
+  if(e.key==='Enter'&&si>=0){e.preventDefault();items[si].click()}
+});
+ci.addEventListener('input',e=>{si=-1;renderCmd(e.target.value)});
+ov.addEventListener('click',e=>{if(e.target===ov)closeCmd()});
+function renderCmd(q){
+  const list=q?REPOS.filter(r=>r.name.toLowerCase().includes(q.toLowerCase())||r.desc.toLowerCase().includes(q.toLowerCase())):REPOS;
+  cr.innerHTML='';
+  list.forEach(r=>{
+    const el=document.createElement('div');
+    el.className='cmd-item';
+    el.innerHTML=`<div class="cmd-item-n">${r.name}</div><div class="cmd-item-m">${LABEL[r.branch]} · ${r.desc.slice(0,58)}…</div>`;
+    el.addEventListener('click',()=>{window.open(r.url,'_blank');closeCmd()});
+    cr.appendChild(el);
+  });
+}
+function updSel(items){
+  items.forEach((el,i)=>el.classList.toggle('sel',i===si));
+  if(items[si])items[si].scrollIntoView({block:'nearest'});
+}
+
+// init
+window.addEventListener('DOMContentLoaded',()=>{renderRepos();observeRv()});
+</script>
+</body>
+</html>
