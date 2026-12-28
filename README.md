@@ -10,8 +10,8 @@
 
 <p align="center">
   <img src="https://img.shields.io/badge/Live-CodeHub-4f8ef7?style=for-the-badge&logo=vercel&logoColor=white"/>
-  <img src="https://img.shields.io/badge/Repositories-10+-34d399?style=for-the-badge&logo=github&logoColor=white"/>
-  <img src="https://img.shields.io/badge/LeetCode-650%2B%20Solved-ffa116?style=for-the-badge&logo=leetcode&logoColor=white"/>
+  <img src="https://img.shields.io/badge/Repositories-11+-34d399?style=for-the-badge&logo=github&logoColor=white"/>
+  <img src="https://img.shields.io/badge/LeetCode-700%2B%20Solved-ffa116?style=for-the-badge&logo=leetcode&logoColor=white"/>
   <img src="https://img.shields.io/badge/Hackathons-6%C3%97%20Finalist-8b5cf6?style=for-the-badge&logo=devpost&logoColor=white"/>
   <img src="https://img.shields.io/badge/License-MIT-fb923c?style=for-the-badge"/>
   <img src="https://img.shields.io/badge/Made%20by-Abhishek%20Giri-f472b6?style=for-the-badge"/>
@@ -130,6 +130,7 @@ CodeHub/
 | Systems | [buildInC](https://github.com/AbhishekGiri04/buildInC) | C from scratch — pointers, memory, DSA |
 | Systems | [CppPathway](https://github.com/AbhishekGiri04/CppPathway) | C++17 — OOP, STL, templates, competitive |
 | Systems | [PythonPathway](https://github.com/AbhishekGiri04/PythonPathway) | Python basics to advanced — interview focused |
+| Systems | [JavaPathway](https://github.com/AbhishekGiri04/JavaPathway) | Java — core fundamentals, OOP, DSA, and hands-on projects |
 | Systems | [Compiler-Construction](https://github.com/AbhishekGiri04/Compiler-Construction) | 20 Lex/Flex & Yacc compiler design labs |
 | Tools | [gitforge](https://github.com/AbhishekGiri04/gitforge) | Git & GitHub — industry workflows & best practices |
 
@@ -171,7 +172,7 @@ CodeHub/
 
 | Repos | LC Solved | Hackathons | Streak |
 |:-----:|:---------:|:----------:|:------:|
-| 10+ | 650+ | 6× Finalist | 366+ days |
+| 11+ | 700+ | 6× Finalist | 366+ days |
 
 </div>
 
@@ -246,7 +247,7 @@ vercel --prod
   <img src="https://img.shields.io/badge/Follow%20on-GitHub-black?style=for-the-badge&logo=github" alt="GitHub"/>
 </a>
 <a href="https://leetcode.com/u/AbhishekGiri04/">
-  <img src="https://img.shields.io/badge/LeetCode-650%2B-ffa116?style=for-the-badge&logo=leetcode&logoColor=white" alt="LeetCode"/>
+  <img src="https://img.shields.io/badge/LeetCode-700%2B-ffa116?style=for-the-badge&logo=leetcode&logoColor=white" alt="LeetCode"/>
 </a>
 <a href="https://codehubpro.vercel.app">
   <img src="https://img.shields.io/badge/Website-codehubpro.vercel.app-4f8ef7?style=for-the-badge&logo=vercel&logoColor=white" alt="Website"/>
